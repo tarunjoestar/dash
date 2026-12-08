@@ -303,6 +303,18 @@ export function App() {
     const nextIdx = (demoIndex + 1) % DEMO_SOURCES.length;
     setDemoIndex(nextIdx);
     const meta = DEMO_SOURCES[nextIdx];
+    if (meta.imageUrl) {
+      const img = new Image();
+      img.onload = () => {
+        sourceRef.current = img;
+        setSourceCredit(meta.credit);
+        setSourceKind('still');
+        setSourceVersion((v) => v + 1);
+        setStatusMessage(`ARCHIVE SOURCE / ${meta.label}`);
+      };
+      img.src = meta.imageUrl;
+      return;
+    }
     sourceRef.current = renderDemoSourceCanvas(meta.id);
     setSourceCredit(meta.credit);
     setSourceKind('still');

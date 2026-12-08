@@ -215,4 +215,5 @@ export interface SourceItem {
   kind: 'still' | 'video';
   width: number;
   height: number;
+  imageUrl?: string;
 }

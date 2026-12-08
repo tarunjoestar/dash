@@ -10,6 +10,15 @@ export const DEMO_SOURCES: SourceItem[] = [
     height: 1440,
   },
   {
+    id: 'archive-portrait-06',
+    label: 'PORTRAIT STUDY / STUDIO ARCHIVE',
+    credit: 'STUDIO ARCHIVE 06',
+    kind: 'still',
+    width: 810,
+    height: 1440,
+    imageUrl: '/demo/archive-06.jpg',
+  },
+  {
     id: 'obsidian-bust',
     label: 'MARBLE STUDY 02 / ARCHIVE',
     credit: 'STUDIO ARCHIVE 02',
