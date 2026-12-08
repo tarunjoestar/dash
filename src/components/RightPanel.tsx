@@ -919,7 +919,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
           </div>
           <a
             className="maker-follow"
-            href="/case-study"
+            href={`${import.meta.env.BASE_URL}case-study`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('case-study');
@@ -931,7 +931,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
         <div className="panel-footer-links">
           <a
-            href="/manual"
+            href={`${import.meta.env.BASE_URL}manual`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('manual');
@@ -940,7 +940,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             PRO manual ↗
           </a>
           <a
-            href="/privacy"
+            href={`${import.meta.env.BASE_URL}privacy`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('privacy');

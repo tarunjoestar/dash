@@ -25,7 +25,7 @@ export const Topbar: React.FC<TopbarProps> = ({
     <header className="topbar">
       <div className="brand-block">
         <a
-          href="/"
+          href={import.meta.env.BASE_URL}
           className="brand-wordmark"
           onClick={(e) => {
             e.preventDefault();
@@ -37,7 +37,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <div className="brand-sub">
           <span>{COPY.madeBy}</span>
           <a
-            href="/case-study"
+            href={`${import.meta.env.BASE_URL}case-study`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('case-study');
@@ -73,7 +73,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         </div>
 
         <a
-          href="/manual"
+          href={`${import.meta.env.BASE_URL}manual`}
           className="hdr-btn"
           onClick={(e) => {
             e.preventDefault();

@@ -16,7 +16,7 @@ export const DEMO_SOURCES: SourceItem[] = [
     kind: 'still',
     width: 810,
     height: 1440,
-    imageUrl: '/demo/archive-06.jpg',
+    imageUrl: `${import.meta.env.BASE_URL}demo/archive-06.jpg`,
   },
   {
     id: 'obsidian-bust',

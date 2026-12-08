@@ -29,8 +29,14 @@ import {
 
 const CUSTOM_PRESETS_KEY = 'dash.custom-presets.v1';
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
 function parseRoute(pathname: string): { page: RoutePage; mode: StudioMode } {
-  const parts = pathname.split('/').filter(Boolean);
+  const stripped =
+    BASE_PREFIX && pathname.startsWith(BASE_PREFIX)
+      ? pathname.slice(BASE_PREFIX.length)
+      : pathname;
+  const parts = stripped.split('/').filter(Boolean);
   const seg = parts[0] === 'en' ? parts[1] || '' : parts[0] || '';
   if (seg === 'easy') return { page: 'studio', mode: 'easy' };
   if (seg === 'manual') return { page: 'manual', mode: 'pro' };
@@ -40,11 +46,12 @@ function parseRoute(pathname: string): { page: RoutePage; mode: StudioMode } {
 }
 
 function routePath(page: RoutePage, mode: StudioMode): string {
-  if (page === 'manual') return '/manual';
-  if (page === 'privacy') return '/privacy';
-  if (page === 'case-study') return '/case-study';
-  if (mode === 'easy') return '/easy';
-  return '/';
+  let sub = '/';
+  if (page === 'manual') sub = '/manual';
+  else if (page === 'privacy') sub = '/privacy';
+  else if (page === 'case-study') sub = '/case-study';
+  else if (mode === 'easy') sub = '/easy';
+  return `${BASE_PREFIX}${sub}` || '/';
 }
 
 export function App() {
